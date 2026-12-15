@@ -79,6 +79,21 @@ class AdministradorHandler
         }
     }
 
+    // * método para verificación de recuperación de contraseña 
+    public function recoveryUser($username)
+    {
+        $sql = 'SELECT correo_administrador
+                FROM tb_administradores 
+                WHERE alias_administrador=?';
+        $params = array($username);
+        if (!($data = Database::getRow($sql, $params))) {
+            return false;
+        } else {
+            $_SESSION['correoAdministrador'] = $data['correo_administrador'];
+            return true;
+        }
+    }
+
     //* métodos SCRUD (search, create, read, update, and delete) para el manejo de variables 
 
     // Busca administradores por nombre, apellido, correo o teléfono (excepto el actual).
@@ -207,8 +222,9 @@ class AdministradorHandler
     }
 
     // elimina un administrador de todo la base de datos
-    public function deleteRow(){
-        $sql ='DELETE FROM `tb_administradores` WHERE `id_administrador` = ? ';
+    public function deleteRow()
+    {
+        $sql = 'DELETE FROM `tb_administradores` WHERE `id_administrador` = ? ';
         $params = array($this->id);
         return Database::executeRow($sql, $params);
     }

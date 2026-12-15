@@ -224,6 +224,16 @@ if (isset($_GET['action'])) {
                     $result['error'] = 'Credenciales incorrectas';
                 }
                 break;
+            // ? verifica que exista un administrador para enviar un código de verificación en EMAIL
+            case 'userRecovery':
+                $_POST = Validator::validateForm($_POST);
+                if ($administrador->recoveryUser($_POST['aliasUser'])) {
+                    $result['status'] = 1;
+                    $result['message'] = 'Usuario encontrado';
+                } else {
+                    $result['error'] = 'Credenciales incorrectas';
+                }
+                break;
             default:
                 $result['error'] = 'acción no disponible fuera de la session';
                 break;
